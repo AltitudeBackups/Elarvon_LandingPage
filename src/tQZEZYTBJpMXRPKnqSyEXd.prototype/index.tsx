@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import LandingPage from '../3JmDh5uyoTPC6RvLCWJHkS.frame'
 import AboutUs from '../uTrThhUGTEbiUKEGJU5EPK.frame'
@@ -30,9 +30,15 @@ export const viewport = 'web'
 type Props = { start?: string }
 
 export default function Prototype({ start }: Props) {
-  const [page, setPage] = useState(() => start ?? LANDING)
+  const [page, setPage] = useState(() => start ?? (window.location.pathname.replace(/\/$/, '') === '/product' ? PRODUCT_PAGE : LANDING))
   const [section, setSection] = useState<Target>('home')
   const [nonce, setNonce] = useState(0)
+
+  useEffect(() => {
+    const syncPage = () => setPage(window.location.pathname.replace(/\/$/, '') === '/product' ? PRODUCT_PAGE : LANDING)
+    window.addEventListener('popstate', syncPage)
+    return () => window.removeEventListener('popstate', syncPage)
+  }, [])
 
   const navigate = (t: Target) => {
     if (isSection(t)) {
@@ -40,6 +46,9 @@ export default function Prototype({ start }: Props) {
       setNonce((n) => n + 1)
       setPage(LANDING)
     } else {
+      if (t === 'productPage' && window.location.pathname !== '/product') {
+        window.history.pushState(null, '', '/product')
+      }
       setPage(PAGE_FOR[t])
     }
   }
