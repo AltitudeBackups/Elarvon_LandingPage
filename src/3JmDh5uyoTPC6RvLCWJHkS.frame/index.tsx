@@ -291,10 +291,10 @@ function Hero({ onNavigate }: { onNavigate: (t: Target) => void }) {
             className="mt-9 flex flex-wrap items-center gap-3"
           >
             <button
-              onClick={() => onNavigate('contact')}
+              onClick={() => onNavigate('productPage')}
               className="inline-flex items-center gap-2 rounded-full bg-sea px-7 py-4 text-[0.95rem] font-bold text-white transition-[transform,background-color] duration-150 hover:bg-sky active:scale-[0.97]"
             >
-              Contact our team <ArrowRight size={18} />
+              Explore Elarvon core <ArrowRight size={18} />
             </button>
             <button
               onClick={() => onNavigate('how')}
